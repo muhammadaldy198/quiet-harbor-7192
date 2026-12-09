@@ -9,7 +9,9 @@ LINE = (
 def main():
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(LINE + "\n", encoding="utf-8")
+    text = LINE + "\n"
+    assert 1 <= len(LINE) <= 140 and LINE.strip()
+    out.write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -20,7 +20,7 @@ cat /output/entry.txt
 python3 -m pytest test_main.py -v
 ```
 
-The tests cover the gate directly. They run main.py as a subprocess, decode /output/entry.txt as UTF-8, assert that the stripped content is a single non-empty line between 1 and 140 characters, assert that it mentions the refactor and the 214 files, and assert that a second run is deterministic.
+The tests cover the gate directly. They run main.py as a subprocess, decode /output/entry.txt as UTF-8, assert that the stripped content is a single non-empty line between 1 and 140 characters, assert that it mentions the refactor and the 214 files, and assert that a second run is deterministic. The gate counts characters, so the tests measure the decoded line, not the raw file bytes, and they allow exactly one trailing newline at the end of the file.
 
 ## Design notes
 
